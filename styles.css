@@ -143,10 +143,12 @@ b{font-weight:700}
 .tabs{display:flex;gap:8px;margin:16px 0 14px;overflow-x:auto;padding-bottom:2px}
 .tab{
   flex:0 0 auto;
+  display:inline-flex;align-items:center;gap:6px;
   padding:10px 16px;border-radius:999px;
   border:1px solid var(--line);background:#fff;color:var(--ink-soft);
-  font-size:13.5px;transition:all .15s ease;
+  font-size:13.5px;white-space:nowrap;transition:all .15s ease;
 }
+.t-emoji{font-size:14px;line-height:1}
 .tab.on{background:var(--wood);border-color:var(--wood);color:#fff;box-shadow:0 6px 16px rgba(138,90,52,.25)}
 .tab:hover{transform:translateY(-1px)}
 
@@ -263,7 +265,7 @@ b{font-weight:700}
 .routine:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
 .routine-top{display:flex;align-items:center;gap:9px}
 .routine-top .r-emoji{font-size:20px;line-height:1}
-.routine-top .r-title{font-size:14px;font-weight:700}
+.routine-top .r-title{font-size:14px;font-weight:700;line-height:1.4;word-break:keep-all;min-width:0}
 .routine-top .r-state{
   margin-left:auto;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;
   background:#eef7f1;color:var(--green);white-space:nowrap;
