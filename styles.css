@@ -148,7 +148,7 @@ b{font-weight:700}
   border:1px solid var(--line);background:#fff;color:var(--ink-soft);
   font-size:13.5px;white-space:nowrap;transition:all .15s ease;
 }
-.t-emoji{display:inline-block;font-size:14px;line-height:1;min-width:1.15em;text-align:center}
+.t-emoji{display:inline-block;font-size:14px;line-height:1;margin-right:1px}
 .tab.on{background:var(--wood);border-color:var(--wood);color:#fff;box-shadow:0 6px 16px rgba(138,90,52,.25)}
 .tab:hover{transform:translateY(-1px)}
 
