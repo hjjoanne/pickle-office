@@ -24,6 +24,9 @@
 
 *{box-sizing:border-box}
 
+/* hidden 속성이 항상 이기도록 (display:flex 등이 덮어쓰지 않게) */
+[hidden]{display:none !important}
+
 html,body{margin:0;padding:0}
 
 body{
