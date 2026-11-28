@@ -24,7 +24,12 @@ pickle-office/
 
 ## 1. 접속
 
-- 주소: <https://hjjoanne.github.io/pickle-office/>
+> ### 👉 지금 열리는 주소: <https://pickle-office-aacd8.web.app>
+> (Firebase Hosting · 2026-11-28 배포)
+
+- 예비 주소: <https://pickle-office-aacd8.firebaseapp.com> (같은 화면)
+- GitHub Pages 주소 <https://hjjoanne.github.io/pickle-office/> 는 저장소 Settings → Pages에서
+  `Deploy from a branch` / `main` / `/(root)`를 켜면 같은 화면이 그대로 열립니다(현재 미설정).
 - 로그인: **Google로 로그인** → `hjjoanne5@gmail.com` 선택
 - 다른 계정으로 로그인하면 자료는 보이지 않고 `출입이 제한된 계정이에요` 화면이 뜬 뒤 자동 로그아웃됩니다.
 
@@ -35,6 +40,7 @@ pickle-office/
 | 프로젝트 | `pickle-office` (`pickle-office-aacd8`) · Spark 무료 |
 | Realtime DB | `https://pickle-office-aacd8-default-rtdb.asia-southeast1.firebasedatabase.app` |
 | Auth | Google 로그인 사용 설정 (지원 이메일 `hjjoanne5@gmail.com`, 공개용 이름 `효정 비서실`) |
+| Hosting | `pickle-office-aacd8.web.app` · `pickle-office-aacd8.firebaseapp.com` |
 | 승인된 도메인 | `localhost`, `pickle-office-aacd8.firebaseapp.com`, `pickle-office-aacd8.web.app`, **`hjjoanne.github.io`** |
 | 콘솔 | <https://console.firebase.google.com/project/pickle-office-aacd8> |
 
@@ -78,12 +84,20 @@ office/
 
 ## 4. 배포
 
+**Firebase Hosting (지금 쓰는 주소)**
+```bash
+cd pickle-office
+firebase deploy --only hosting --project pickle-office-aacd8
+```
+- `firebase.json`이 이 폴더를 그대로 올립니다(README·설정 파일은 제외).
+- 처음 한 번은 `firebase login`이 필요합니다.
+
+**GitHub Pages (선택)**
 ```bash
 bash pickle-office/deploy.sh hjjoanne/pickle-office
 ```
-
-- GitHub Pages: `main` / `/ (root)`
-- `office-map.png`를 바꾸면 그대로 커밋·푸시하면 됩니다.
+- GitHub Pages: `main` / `/ (root)` — 저장소 Settings → Pages에서 직접 켜야 합니다.
+- `office-map.png`를 바꾸면 그대로 커밋·푸시한 뒤 위 배포 명령을 한 번 더 실행하면 됩니다.
 
 ## 5. 화면 설명
 
