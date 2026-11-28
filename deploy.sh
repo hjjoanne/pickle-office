@@ -25,7 +25,7 @@ git add -A
 if ! git diff --cached --quiet; then
   git -c user.name="${GIT_AUTHOR_NAME:-hjjoanne}" \
       -c user.email="${GIT_AUTHOR_EMAIL:-hjjoanne@users.noreply.github.com}" \
-      commit -q -m "합동 비서실: 오피스 맵 · 실시간 채팅 · 할 일 보드"
+      commit -q -m "효정 비서실 본부: 오피스 지도 · 6개 파트 · 자동 가동 스케줄"
   echo "▶ 커밋 완료"
 else
   echo "▶ 바뀐 내용 없음"
@@ -38,7 +38,7 @@ git remote add origin "https://github.com/$REPO.git"
 echo "▶ 푸시"
 git push -u origin "$BRANCH"
 
-echo "▶ GitHub Pages 켜기 (main / root)"
+echo "▶ GitHub Pages 켜기 시도 (연동 앱에 Pages 권한이 없으면 저장소 Settings → Pages 에서 직접 켜 주세요)"
 gh api -X POST "repos/$REPO/pages" \
   -f "source[branch]=$BRANCH" -f "source[path]=/" >/dev/null 2>&1 \
   || gh api -X PUT "repos/$REPO/pages" \

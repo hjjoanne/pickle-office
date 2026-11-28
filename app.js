@@ -58,6 +58,7 @@
   var unsubOffice = null, unsubConn = null;
   var state = { meta: {}, headLine: "", parts: {}, routines: [], memos: [] };
   var currentPart = null;
+  var deniedEmail = null;
   var motionOn = localStorage.getItem("office:motion") !== "off";
   var ready = false;
 
@@ -132,17 +133,21 @@
   function handleUser(user) {
     if (!user) {
       teardownData();
+      // 허용되지 않은 계정이라 방금 로그아웃시킨 경우에는 거부 안내를 계속 보여 준다
+      if (deniedEmail) { showDeny(deniedEmail); return; }
       showLock();
       return;
     }
     var email = String(user.email || "").toLowerCase();
     if (email !== OWNER) {
       // 허용되지 않은 계정: 즉시 로그아웃하고 거부 안내
+      deniedEmail = user.email || "";
       api.auth.signOut(auth).catch(function () {});
       teardownData();
-      showDeny(user.email || "");
+      showDeny(deniedEmail);
       return;
     }
+    deniedEmail = null;
     showApp(user);
     subscribeData();
   }
@@ -449,6 +454,7 @@
     });
 
     $("#btnDenyBack").addEventListener("click", function () {
+      deniedEmail = null;
       $("#denyScreen").hidden = true;
       showLock();
       signIn();
