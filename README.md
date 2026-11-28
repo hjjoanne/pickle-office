@@ -13,7 +13,6 @@ pickle-office/
 ├─ index.html          잠금 화면 + 본부/작업실/지시 메모 3탭
 ├─ styles.css          우드·크림 톤 디자인 (아이소메트릭 지도 배지, 카드, 모션 토글)
 ├─ app.js              Google 로그인 · 소유자 검증 · /office 실시간 구독
-├─ seed-data.js        /office 초기 자료 (6개 파트·정기 루틴 11개, 2026-11-28 기준)
 ├─ office-map.png      비서실 본부 아이소메트릭 일러스트
 ├─ firebase-config.js  Firebase 설정 + OWNER_EMAIL
 ├─ database.rules.json 콘솔에 게시한 규칙 사본
@@ -53,6 +52,9 @@ pickle-office/
 → 로그인하지 않은 요청과 다른 계정은 `/`, `/rooms`, `/office` 어디도 읽고 쓸 수 없습니다(REST 401).
 그래서 예전의 공개 REST API(다른 피클이 curl로 붙던 방식)는 더 이상 동작하지 않습니다. 비서실은 대표님 전용입니다.
 
+> ⚠️ 이 저장소는 **공개**입니다. 그래서 실제 비서실 내용(파트 현황·주소·예약·민원 번호 등)은
+> 저장소 파일에 두지 않고 **DB(`/office`)에만** 있습니다. 화면 코드에는 구조만 있고 데이터는 로그인 후에만 내려옵니다.
+
 ## 3. 데이터 구조 (`/office`)
 
 ```
@@ -69,6 +71,10 @@ office/
 `content`(📸 인스타·콘텐츠) · `sidejob`(💻 AI 부업) · `schedule`(📅 자동 가동 스케줄)
 
 `badge.x`·`badge.y`는 `office-map.png` 위의 % 위치입니다. 파트를 옮기고 싶으면 이 값만 바꾸면 됩니다.
+
+초기 자료(6개 파트 · 정기 루틴 11개, 2026-11-28 기준)는 2026-11-28에 DB `/office`로 한 번 넣어 두었습니다.
+공개 저장소에는 사본을 두지 않습니다. 내용을 고칠 때는 Firebase 콘솔 → Realtime Database → `/office`에서 직접 수정하거나,
+로그인한 화면의 **지시 메모**를 사용하세요.
 
 ## 4. 배포
 
