@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7eddd">
+<title>👑 효정 비서실 본부</title>
+<meta name="description" content="효정 님 전용 비서실 본부 — 6개 파트 가동 현황과 자동 스케줄">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='86'%3E%F0%9F%91%91%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&amp;family=Jua&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ───────────── 잠금 화면 (로그인 전) ───────────── -->
+<div class="lock" id="lockScreen">
+  <div class="lock-card">
+    <div class="lock-crown" aria-hidden="true">🔒</div>
+    <h1 class="lock-title">효정 님 전용 비서실</h1>
+    <p class="lock-sub">대표님만 들어올 수 있는 본부예요.<br>Google 계정으로 로그인해 주세요.</p>
+    <button class="gbtn" id="btnLogin" type="button">
+      <span class="gicon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="20" height="20"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.2 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-2.8-.4-4.1H24v8.4h12.5c-.3 2.1-1.6 5.2-4.6 7.3l7.6 5.9c4.5-4.2 6.6-10.3 6.6-17.5z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-2.9-.8-4.7s.3-3.3.8-4.7l-7.8-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.2 0 11.4-2 15.2-5.6l-7.6-5.9c-2 1.4-4.7 2.4-7.6 2.4-6.4 0-11.7-3.7-13.6-9.1l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+      </span>
+      Google로 로그인
+    </button>
+    <p class="lock-note">허용된 계정 <b>hjjoanne5@gmail.com</b> 한 곳만 열립니다.</p>
+    <p class="lock-msg" id="lockMsg" hidden></p>
+  </div>
+  <p class="lock-foot">🔐 비서실 자료는 로그인한 대표님 계정에만 보여요.</p>
+</div>
+
+<!-- ───────────── 접근 거부 화면 ───────────── -->
+<div class="lock" id="denyScreen" hidden>
+  <div class="lock-card deny">
+    <div class="lock-crown" aria-hidden="true">🚫</div>
+    <h1 class="lock-title">출입이 제한된 계정이에요</h1>
+    <p class="lock-sub" id="denyEmail">이 비서실은 효정 님 계정 전용입니다.<br>다른 계정으로는 열리지 않아요.</p>
+    <button class="gbtn ghost" id="btnDenyBack" type="button">다른 계정으로 다시 로그인</button>
+  </div>
+</div>
+
+<!-- ───────────── 본부 (로그인 후) ───────────── -->
+<div class="app" id="app" hidden>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-crown" aria-hidden="true">👑</span>
+      <div class="brand-text">
+        <h1>효정 비서실 본부</h1>
+        <p id="hqLine">대표님, 6개 파트가 가동 중이에요</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="tool on" id="btnMotion" type="button" aria-pressed="true" title="움직임 켜기/끄기">
+        <span class="m-dot" aria-hidden="true"></span><span id="motionLabel">움직임 ON</span>
+      </button>
+      <span class="conn" id="connBadge"><i></i><span id="connText">연결 중…</span></span>
+      <button class="tool ghost" id="btnLogout" type="button">로그아웃</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="비서실 보기">
+    <button class="tab on" role="tab" data-tab="hq" aria-selected="true">🏢 본부</button>
+    <button class="tab" role="tab" data-tab="work" aria-selected="false">🗂 작업실 · 자동 가동</button>
+    <button class="tab" role="tab" data-tab="memo" aria-selected="false">💬 지시 메모</button>
+  </nav>
+
+  <main class="main">
+
+    <!-- 본부 -->
+    <section class="pane on" id="pane-hq" role="tabpanel">
+      <div class="map-card">
+        <div class="map-wrap" id="mapWrap">
+          <img class="office-img" id="officeImg" src="office-map.png" alt="비서실 본부 오피스 지도" draggable="false">
+          <div class="badges" id="badges"></div>
+        </div>
+        <div class="map-foot">
+          <span class="map-hint">지도의 배지를 누르면 그 파트 보고가 아래에 열려요</span>
+          <span class="map-stamp" id="mapStamp"></span>
+        </div>
+      </div>
+
+      <div class="detail" id="detail" aria-live="polite">
+        <div class="detail-empty">👆 위 지도에서 파트를 골라 주세요</div>
+      </div>
+    </section>
+
+    <!-- 작업실 · 자동 가동 스케줄 -->
+    <section class="pane" id="pane-work" role="tabpanel" hidden>
+      <header class="pane-head">
+        <h2>🗂 작업실 · 자동 가동 스케줄</h2>
+        <p>제가 정해진 시간에 알아서 돌리는 정기 루틴이에요. 상태 배지로 지금 어떻게 돌고 있는지 보여요.</p>
+      </header>
+      <div class="routine-grid" id="routineGrid"></div>
+      <p class="pane-note" id="workNote"></p>
+    </section>
+
+    <!-- 지시 메모 -->
+    <section class="pane" id="pane-memo" role="tabpanel" hidden>
+      <header class="pane-head">
+        <h2>💬 지시 메모</h2>
+        <p>대표님 지시와 제 보고가 오가는 자리예요. 여기 적어 주시면 다음에 그대로 이어서 할게요.</p>
+      </header>
+      <div class="memo-card">
+        <div class="memo-list" id="memoList"></div>
+        <form class="memo-form" id="memoForm">
+          <textarea id="memoInput" rows="2" maxlength="1000" placeholder="예: 리워딩스 새 캠페인 뜨면 바로 신청해줘" autocomplete="off"></textarea>
+          <button class="send" id="memoSend" type="submit">남기기</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <span>👑 효정 비서실 본부</span>
+    <span id="footUser"></span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="firebase-config.js"></script>
+<script src="seed-data.js"></script>
+<script defer src="app.js"></script>
+</body>
+</html>
