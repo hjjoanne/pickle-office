@@ -9,7 +9,6 @@
 
   var CFG = window.FIREBASE_CONFIG || {};
   var OWNER = String(window.OWNER_EMAIL || "hjjoanne5@gmail.com").toLowerCase();
-  var SEED = window.OFFICE_SEED || {};
   var FB_VERSION = "10.12.5";
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
@@ -59,7 +58,6 @@
   var unsubOffice = null, unsubConn = null;
   var state = { meta: {}, headLine: "", parts: {}, routines: [], memos: [] };
   var currentPart = null;
-  var seedTried = false;
   var motionOn = localStorage.getItem("office:motion") !== "off";
   var ready = false;
 
@@ -153,7 +151,6 @@
     if (unsubOffice) { try { unsubOffice(); } catch (e) {} unsubOffice = null; }
     if (unsubConn) { try { unsubConn(); } catch (e) {} unsubConn = null; }
     ready = false;
-    seedTried = false;
   }
 
   /* ───────── 데이터 구독 ───────── */
@@ -166,8 +163,8 @@
       var v = snap.val();
       if (!v) {
         state = { meta: {}, headLine: "", parts: {}, routines: [], memos: [] };
+        ready = true;
         renderAll();
-        seedIfEmpty();
         return;
       }
       hydrate(v);
@@ -205,22 +202,11 @@
 
     state = {
       meta: v.meta || {},
-      headLine: v.headLine || (SEED.headLine || ""),
+      headLine: v.headLine || "",
       parts: parts,
       routines: toArray(v.routines),
       memos: toArray(v.memos).sort(function (a, b) { return (Number(a.ts) || 0) - (Number(b.ts) || 0); })
     };
-  }
-
-  function seedIfEmpty() {
-    if (seedTried || !SEED || !SEED.parts) return;
-    seedTried = true;
-    api.db.set(api.db.ref(db, "office"), SEED).then(function () {
-      toast("비서실 초기 자료를 올렸어요");
-    }).catch(function (err) {
-      console.warn("seed failed", err);
-      toast("초기 자료를 올리지 못했어요. 잠시 뒤 새로고침해 주세요.");
-    });
   }
 
   function setConn(kind) {
@@ -234,7 +220,9 @@
 
   /* ───────── 렌더 ───────── */
   function renderAll() {
-    $("#hqLine").textContent = state.headLine || SEED.headLine || "대표님, 6개 파트가 가동 중이에요";
+    var hasParts = Object.keys(state.parts).length > 0;
+    $("#hqLine").textContent = state.headLine ||
+      (hasParts ? "대표님, 6개 파트가 가동 중이에요" : "대표님, 본부 자료를 불러오는 중이에요");
     $("#mapStamp").textContent = (state.meta && state.meta.updatedLabel) ? state.meta.updatedLabel : "";
     renderBadges();
     renderRoutines();
@@ -292,7 +280,10 @@
   }
 
   function renderDetailEmpty() {
-    $("#detail").innerHTML = '<div class="detail-empty">👆 위 지도에서 파트를 골라 주세요</div>';
+    var empty = Object.keys(state.parts).length === 0;
+    $("#detail").innerHTML = '<div class="detail-empty">' +
+      (empty ? "아직 본부 자료가 올라오지 않았어요. 잠시 뒤 새로고침해 주세요." : "👆 위 지도에서 파트를 골라 주세요") +
+      "</div>";
   }
 
   function renderDetail(key) {
@@ -503,8 +494,6 @@
   /* ───────── 시작 ───────── */
   function start() {
     applyMotion();
-    $("#mapStamp").textContent = (SEED.meta && SEED.meta.updatedLabel) || "";
-
     if (!CFG || !CFG.apiKey || !CFG.projectId) {
       showLock();
       showLockMessage("Firebase 설정(firebase-config.js)을 찾지 못했어요.");
