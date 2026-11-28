@@ -44,13 +44,26 @@ b{font-weight:700}
 
 /* ─────────── 잠금 화면 ─────────── */
 .lock{
+  position:relative;
   min-height:100vh;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:18px;padding:28px 20px 40px;
+  overflow:hidden;
 }
+.lock::before{
+  content:"";
+  position:absolute;inset:-30px;
+  background:url("office-map.png") center 32%/cover no-repeat;
+  opacity:.30;
+  filter:blur(2px) saturate(.92);
+  z-index:0;
+  pointer-events:none;
+}
+.lock > *{position:relative;z-index:1}
 .lock-card{
   width:min(420px,100%);
-  background:var(--card);
+  background:rgba(255,253,248,.94);
+  backdrop-filter:blur(6px);
   border:1px solid var(--line);
   border-radius:26px;
   box-shadow:var(--shadow);

@@ -65,6 +65,10 @@
 
   /* ───────── Firebase ───────── */
   function loadModules() {
+    /* 테스트용 주입 지점 (브라우저에서는 그대로 CDN 모듈을 씁니다) */
+    if (typeof window.__FIREBASE_MODULES__ === "function") {
+      return Promise.resolve(window.__FIREBASE_MODULES__());
+    }
     var base = "https://www.gstatic.com/firebasejs/" + FB_VERSION + "/";
     return Promise.all([
       import(base + "firebase-app.js"),
